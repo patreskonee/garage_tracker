@@ -22,5 +22,9 @@ export const useCarsStore = defineStore('cars', () => {
     cars.value = cars.value.filter((c) => c.id !== id)
   }
 
-  return { cars, count, totalKm, addCar, removeCar }
+  function updateOdometer(id, km) {
+    const car = cars.value.find((c) => c.id === id)
+    if (car && km > car.odometer) car.odometer = km
+  }
+  return { cars, count, totalKm, addCar, removeCar, updateOdometer }
 })

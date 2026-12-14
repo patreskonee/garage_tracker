@@ -7,6 +7,8 @@
   --mark: #f2c230;
   --line: #d4d7d1;
   --danger: #c2382f;
+  --ok: #2f8a4f;
+  --warn: #c77a12;
 }
 
 * {
@@ -47,4 +49,49 @@ h2 {
   background: transparent;
   color: var(--danger);
   border: 1px solid var(--danger);
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.form input,
+.form select,
+.toolbar input,
+.toolbar select {
+  font: inherit;
+  padding: 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 130px;
+}
+
+.error {
+  color: var(--danger);
+  margin: 0 0 12px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
 }

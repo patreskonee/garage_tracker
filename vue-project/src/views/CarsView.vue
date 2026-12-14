@@ -1,21 +1,49 @@
 <script setup>
+import { ref, computed } from 'vue'
 import { useCarsStore } from '../stores/cars'
 import CarCard from '../components/CarCard.vue'
+import CarForm from '../components/CarForm.vue'
 
 const carsStore = useCarsStore()
+
+const search = ref('')
+const sortBy = ref('brand')
+
+const visibleCars = computed(() => {
+  const q = search.value.trim().toLowerCase()
+  const list = carsStore.cars.filter((c) =>
+    `${c.brand} ${c.model} ${c.plate}`.toLowerCase().includes(q),
+  )
+  return list.sort((a, b) => {
+    if (sortBy.value === 'year') return b.year - a.year
+    if (sortBy.value === 'odometer') return b.odometer - a.odometer
+    return a.brand.localeCompare(b.brand)
+  })
+})
 </script>
 
 <template>
   <h1>Vozidlá ({{ carsStore.count }})</h1>
-  <p class="sub">Zoznam tvojich áut.</p>
+  <p class="sub">Pridaj auto a spravuj svoj zoznam.</p>
 
-  <p v-if="carsStore.cars.length === 0" class="empty">
-    Zatiaľ nemáš žiadne vozidlo.
+  <CarForm @add="carsStore.addCar" />
+
+  <div class="toolbar">
+    <input v-model="search" type="search" placeholder="Hľadať značku, model, ŠPZ" />
+    <select v-model="sortBy" aria-label="Zoradiť podľa">
+      <option value="brand">Zoradiť: značka</option>
+      <option value="year">Zoradiť: rok výroby</option>
+      <option value="odometer">Zoradiť: najazdené km</option>
+    </select>
+  </div>
+
+  <p v-if="visibleCars.length === 0" class="empty">
+    Žiadne vozidlo nezodpovedá zoznamu.
   </p>
 
   <div v-else class="grid">
     <CarCard
-      v-for="car in carsStore.cars"
+      v-for="car in visibleCars"
       :key="car.id"
       :car="car"
       @remove="carsStore.removeCar"

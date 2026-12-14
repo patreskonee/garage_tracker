@@ -7,6 +7,13 @@ const emit = defineEmits(['remove'])
 
 <template>
   <article class="card">
+    <img
+      v-if="car.image"
+      :src="car.image"
+      :alt="`${car.brand} ${car.model}`"
+      class="photo"
+    />
+    <div v-else class="photo placeholder" aria-hidden="true">🚗</div>
     <span class="plate">{{ car.plate }}</span>
     <h2>{{ car.brand }} {{ car.model }}</h2>
     <p class="meta">{{ car.year }} · {{ car.fuel }}</p>
@@ -24,6 +31,20 @@ const emit = defineEmits(['remove'])
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+.photo {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: var(--bg);
 }
 .plate {
   align-self: flex-start;
