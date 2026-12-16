@@ -1,5 +1,6 @@
 <script setup>
-import logo from '../assets/garage.png'
+import { RouterLink } from 'vue-router'
+
 defineProps({
   car: { type: Object, required: true },
 })
@@ -14,9 +15,13 @@ const emit = defineEmits(['remove'])
       :alt="`${car.brand} ${car.model}`"
       class="photo"
     />
-    <img v-else :src="logo" alt="" class="photo placeholder-img" />
+    <div v-else class="photo placeholder" aria-hidden="true">🚗</div>
     <span class="plate">{{ car.plate }}</span>
-    <h2>{{ car.brand }} {{ car.model }}</h2>
+    <h2>
+      <RouterLink :to="`/cars/${car.id}`" class="title">
+        {{ car.brand }} {{ car.model }}
+      </RouterLink>
+    </h2>
     <p class="meta">{{ car.year }} · {{ car.fuel }}</p>
     <p class="km">{{ car.odometer.toLocaleString('sk-SK') }} km</p>
     <button class="btn danger" @click="emit('remove', car.id)">Odstrániť</button>
@@ -25,6 +30,7 @@ const emit = defineEmits(['remove'])
 
 <style scoped>
 .card {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -32,6 +38,16 @@ const emit = defineEmits(['remove'])
   display: flex;
   flex-direction: column;
   gap: 4px;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border-color: var(--mark);
 }
 .photo {
   width: 100%;
@@ -55,6 +71,20 @@ const emit = defineEmits(['remove'])
   font-weight: 700;
   letter-spacing: 0.06em;
 }
+.title {
+  color: inherit;
+  text-decoration: none;
+}
+.title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+.title:focus-visible::after {
+  outline: 3px solid var(--mark);
+  outline-offset: 2px;
+}
 .meta {
   margin: 0;
   color: var(--muted);
@@ -64,9 +94,8 @@ const emit = defineEmits(['remove'])
   font-size: 1.4rem;
   font-weight: 700;
 }
-.placeholder-img {
-  object-fit: contain;
-  padding: 20px;
-  background: var(--bg);
+.btn {
+  position: relative;
+  z-index: 1;
 }
 </style>
