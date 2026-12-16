@@ -1,23 +1,25 @@
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   item: { type: Object, required: true },
   status: { type: Object, required: true },
   removable: { type: Boolean, default: true },
 })
 const emit = defineEmits(['remove'])
+
+const detail = computed(() =>
+  props.item.type === 'date'
+    ? 'Termín: ' + new Date(props.item.dueDate).toLocaleDateString('sk-SK')
+    : 'Pri ' + props.item.dueKm.toLocaleString('sk-SK') + ' km',
+)
 </script>
 
 <template>
   <div class="row">
     <span>
       <strong>{{ item.title }}</strong><br />
-      <span class="detail">
-        {{
-          item.type === 'date'
-            ? 'Termín: ' + new Date(item.dueDate).toLocaleDateString('sk-SK')
-            : 'Pri ' + item.dueKm.toLocaleString('sk-SK') + ' km'
-        }}
-      </span>
+      <span class="detail">{{ detail }}</span>
     </span>
     <span class="right">
       <span class="pill" :class="status.level">{{ status.text }}</span>
