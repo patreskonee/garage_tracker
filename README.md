@@ -1,44 +1,49 @@
-# vue-project
+# Garage Tracker
 
-This template should help get you started developing with Vue 3 in Vite.
+Evidencia tankovania, nákladov a servisu áut. Webová aplikácia vytvorená ako semestrálny projekt z predmetu Frontendové technológie.
 
-## Recommended IDE Setup
+**Živá ukážka:** https://patreskonee.github.io/garage_tracker/
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Čo aplikácia robí
 
-## Recommended Browser Setup
+- **Vozidlá:** pridávanie a odstraňovanie áut aj s fotkou, vyhľadávanie, zoradenie a filter podľa paliva.
+- **Tankovanie:** záznamy tankovania s automatickým výpočtom spotreby (l/100 km) a nákladov.
+- **Servis:** pripomienky (STK, poistenie, výmena oleja) podľa dátumu alebo kilometrov, s farebným stavom (v poriadku, blíži sa, po termíne).
+- **Náklady:** graf výdavkov na palivo po mesiacoch.
+- **Prehľad:** súhrnné štatistiky, najbližšie termíny a zoznam áut.
+- **Ukladanie dát:** stav sa ukladá do localStorage, takže po obnovení stránky zostane.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Použité technológie
 
-## Customize configuration
+- Vue 3 (Composition API, `<script setup>`)
+- Vue Router (hash história kvôli GitHub Pages)
+- Pinia (stores `cars`, `fuel`, `service`)
+- Vite, HTML5, CSS3
+- GitHub Actions a GitHub Pages na nasadenie
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Štruktúra projektu
 
-## Project Setup
-
-```sh
-npm install
+```
+src/
+  components/    znovupoužiteľné komponenty (CarCard, CarForm, FuelForm,
+                 FuelTable, ServiceItem, StatBox, CostChart)
+  composables/   usePersistentRef (ref uložený v localStorage)
+  router/        definícia ciest
+  stores/        Pinia stores
+  views/         podstránky aplikácie
 ```
 
-### Compile and Hot-Reload for Development
+## Spustenie lokálne
 
-```sh
+```bash
+npm install
 npm run dev
 ```
 
-### Compile and Minify for Production
+Aplikácia sa otvorí na adrese, ktorú vypíše terminál (zvyčajne `http://localhost:5173/garage_tracker/`).
 
-```sh
+Produkčný build:
+
+```bash
 npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
 ```
