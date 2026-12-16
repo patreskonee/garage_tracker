@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { usePersistentRef } from '../composables/usePersistentRef'
 
 export const useServiceStore = defineStore('service', () => {
-  const items = ref([
+  const items = usePersistentRef('garage-service', [
     { id: 1, carId: 1, title: 'STK a emisná kontrola', type: 'date', dueDate: '2027-03-15' },
     { id: 2, carId: 1, title: 'Povinné zmluvné poistenie', type: 'date', dueDate: '2026-12-24' },
     { id: 3, carId: 1, title: 'Výmena oleja', type: 'km', dueKm: 144000 },

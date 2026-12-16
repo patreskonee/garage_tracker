@@ -53,7 +53,7 @@ const upcoming = computed(() =>
       <ServiceItem :item="u.item" :status="u.status" :removable="false" />
     </div>
   </div>
-  <p><RouterLink to="/service">Všetky termíny →</RouterLink></p>
+  <p><RouterLink to="/service" class="link-btn">Všetky termíny →</RouterLink></p>
 
   <h2 class="section">Moje vozidlá</h2>
 
@@ -71,7 +71,7 @@ const upcoming = computed(() =>
     </li>
   </ul>
 
-  <p><RouterLink to="/cars">Spravovať vozidlá →</RouterLink></p>
+  <p><RouterLink to="/cars" class="link-btn">Spravovať vozidlá →</RouterLink></p>
 </template>
 
 <style scoped>

@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { usePersistentRef } from '../composables/usePersistentRef'
 
 export const useFuelStore = defineStore('fuel', () => {
-  const entries = ref([
+  const entries = usePersistentRef('garage-fuel', [
     { id: 1, carId: 1, date: '2026-10-18', km: 141500, liters: 40, price: 1.52 },
     { id: 2, carId: 1, date: '2026-11-02', km: 142300, liters: 36, price: 1.49 },
     { id: 3, carId: 1, date: '2026-11-20', km: 143000, liters: 33, price: 1.47 },
@@ -52,6 +52,7 @@ export const useFuelStore = defineStore('fuel', () => {
       .reduce((sum, e) => sum + e.cost, 0)
   }
 
+  // náklady na palivo po mesiacoch pre jedno auto
   function monthlyCosts(carId) {
     const byMonth = {}
     entriesForCar(carId).forEach((e) => {
@@ -65,5 +66,15 @@ export const useFuelStore = defineStore('fuel', () => {
         value: byMonth[key],
       }))
   }
-    return { entries, addEntry, removeEntry, entriesForCar, averageConsumption, totalCost, monthCost, monthlyCosts }
+
+  return {
+    entries,
+    addEntry,
+    removeEntry,
+    entriesForCar,
+    averageConsumption,
+    totalCost,
+    monthCost,
+    monthlyCosts,
+  }
 })

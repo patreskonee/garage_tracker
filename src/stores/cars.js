@@ -1,10 +1,13 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
+import { usePersistentRef } from '../composables/usePersistentRef'
 
 export const useCarsStore = defineStore('cars', () => {
-  const cars = ref([
-    { id: 1, brand: 'Škoda', model: 'Octavia', plate: 'NR 123AB', year: 2017, fuel: 'Nafta', odometer: 142300 },
-    { id: 2, brand: 'Suzuki', model: 'Swift', plate: 'NR 456CD', year: 2020, fuel: 'Benzín', odometer: 32070 },
+  const base = import.meta.env.BASE_URL
+
+  const cars = usePersistentRef('garage-cars', [
+    { id: 1, brand: 'Škoda', model: 'Octavia', plate: 'NR 123AB', year: 2017, fuel: 'Nafta', odometer: 142300, image: `${base}images/cars/octavia.jpg`,},
+    { id: 2, brand: 'Suzuki', model: 'Swift', plate: 'NR 456CD', year: 2020, fuel: 'Benzín', odometer: 32070, image: `${base}images/cars/swift.jpg`,},
   ])
 
   const count = computed(() => cars.value.length)
@@ -26,5 +29,6 @@ export const useCarsStore = defineStore('cars', () => {
     const car = cars.value.find((c) => c.id === id)
     if (car && km > car.odometer) car.odometer = km
   }
+
   return { cars, count, totalKm, addCar, removeCar, updateOdometer }
 })

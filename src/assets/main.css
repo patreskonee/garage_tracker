@@ -49,6 +49,19 @@ h2 {
   background: transparent;
   color: var(--danger);
   border: 1px solid var(--danger);
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.btn.danger:hover,
+.btn.danger:focus-visible {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn:not(.danger):hover {
+  filter: brightness(0.92);
 }
 
 .form {
@@ -94,4 +107,32 @@ h2 {
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 18px;
+}
+
+.link-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: #3a4049;
+  color: #f1f2ee;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.link-btn:hover,
+.link-btn:focus-visible {
+  background: var(--mark);
+  color: var(--ink);
+}
+
+.form input:focus,
+.form select:focus,
+.toolbar input:focus,
+.toolbar select:focus {
+  outline: 2px solid var(--mark);
+  border-color: var(--mark);
 }

@@ -1,4 +1,5 @@
 <script setup>
+import logo from '../assets/garage.png'
 defineProps({
   car: { type: Object, required: true },
 })
@@ -13,7 +14,7 @@ const emit = defineEmits(['remove'])
       :alt="`${car.brand} ${car.model}`"
       class="photo"
     />
-    <div v-else class="photo placeholder" aria-hidden="true">🚗</div>
+    <img v-else :src="logo" alt="" class="photo placeholder-img" />
     <span class="plate">{{ car.plate }}</span>
     <h2>{{ car.brand }} {{ car.model }}</h2>
     <p class="meta">{{ car.year }} · {{ car.fuel }}</p>
@@ -62,5 +63,10 @@ const emit = defineEmits(['remove'])
   margin: 0 0 8px;
   font-size: 1.4rem;
   font-weight: 700;
+}
+.placeholder-img {
+  object-fit: contain;
+  padding: 20px;
+  background: var(--bg);
 }
 </style>
