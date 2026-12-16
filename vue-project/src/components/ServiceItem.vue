@@ -2,6 +2,7 @@
 defineProps({
   item: { type: Object, required: true },
   status: { type: Object, required: true },
+  removable: { type: Boolean, default: true },
 })
 const emit = defineEmits(['remove'])
 </script>
@@ -20,7 +21,9 @@ const emit = defineEmits(['remove'])
     </span>
     <span class="right">
       <span class="pill" :class="status.level">{{ status.text }}</span>
-      <button class="btn danger" @click="emit('remove', item.id)">Zmazať</button>
+      <button v-if="removable" class="btn danger" @click="emit('remove', item.id)">
+        Zmazať
+      </button>
     </span>
   </div>
 </template>

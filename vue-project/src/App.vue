@@ -11,6 +11,7 @@ import { RouterLink, RouterView } from 'vue-router'
         <RouterLink to="/cars">Vozidlá</RouterLink>
         <RouterLink to="/fuel">Tankovanie</RouterLink>
         <RouterLink to="/service">Servis</RouterLink>
+        <RouterLink to="/costs">Náklady</RouterLink>
       </nav>
     </div>
   </header>

@@ -2,12 +2,28 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useCarsStore } from '../stores/cars'
+import { useServiceStore } from '../stores/service'
 import StatBox from '../components/StatBox.vue'
+import ServiceItem from '../components/ServiceItem.vue'
 
 const carsStore = useCarsStore()
+const serviceStore = useServiceStore()
 
 const averageKm = computed(() =>
   carsStore.count ? Math.round(carsStore.totalKm / carsStore.count) : 0,
+)
+
+const levelOrder = { bad: 0, warn: 1, ok: 2 }
+
+const upcoming = computed(() =>
+  serviceStore.items
+    .map((item) => {
+      const car = carsStore.cars.find((c) => c.id === item.carId)
+      return car ? { item, car, status: serviceStore.statusOf(item, car.odometer) } : null
+    })
+    .filter(Boolean)
+    .sort((a, b) => levelOrder[a.status.level] - levelOrder[b.status.level])
+    .slice(0, 3),
 )
 </script>
 
@@ -28,6 +44,16 @@ const averageKm = computed(() =>
       unit="km"
     />
   </div>
+
+  <h2 class="section">Najbližšie termíny</h2>
+  <p v-if="upcoming.length === 0" class="empty">Žiadne pripomienky.</p>
+  <div v-else class="box">
+    <div v-for="u in upcoming" :key="u.item.id">
+      <small class="carname">{{ u.car.brand }} {{ u.car.model }}</small>
+      <ServiceItem :item="u.item" :status="u.status" :removable="false" />
+    </div>
+  </div>
+  <p><RouterLink to="/service">Všetky termíny →</RouterLink></p>
 
   <h2 class="section">Moje vozidlá</h2>
 
@@ -61,6 +87,17 @@ const averageKm = computed(() =>
 .section {
   margin-top: 28px;
   font-size: 1.3rem;
+}
+.box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 16px;
+}
+.carname {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
 }
 .list {
   list-style: none;

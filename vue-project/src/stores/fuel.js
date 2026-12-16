@@ -52,5 +52,18 @@ export const useFuelStore = defineStore('fuel', () => {
       .reduce((sum, e) => sum + e.cost, 0)
   }
 
-  return { entries, addEntry, removeEntry, entriesForCar, averageConsumption, totalCost, monthCost }
+  function monthlyCosts(carId) {
+    const byMonth = {}
+    entriesForCar(carId).forEach((e) => {
+      const key = e.date.slice(0, 7)
+      byMonth[key] = (byMonth[key] || 0) + e.cost
+    })
+    return Object.keys(byMonth)
+      .sort()
+      .map((key) => ({
+        label: `${key.slice(5)}/${key.slice(2, 4)}`,
+        value: byMonth[key],
+      }))
+  }
+    return { entries, addEntry, removeEntry, entriesForCar, averageConsumption, totalCost, monthCost, monthlyCosts }
 })

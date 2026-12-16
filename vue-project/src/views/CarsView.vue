@@ -8,11 +8,15 @@ const carsStore = useCarsStore()
 
 const search = ref('')
 const sortBy = ref('brand')
+const fuelFilter = ref('Všetky')
+const fuels = ['Všetky', 'Benzín', 'Nafta', 'LPG', 'Hybrid', 'Elektro']
 
 const visibleCars = computed(() => {
   const q = search.value.trim().toLowerCase()
-  const list = carsStore.cars.filter((c) =>
-    `${c.brand} ${c.model} ${c.plate}`.toLowerCase().includes(q),
+  const list = carsStore.cars.filter(
+    (c) =>
+      `${c.brand} ${c.model} ${c.plate}`.toLowerCase().includes(q) &&
+      (fuelFilter.value === 'Všetky' || c.fuel === fuelFilter.value),
   )
   return list.sort((a, b) => {
     if (sortBy.value === 'year') return b.year - a.year
@@ -34,6 +38,9 @@ const visibleCars = computed(() => {
       <option value="brand">Zoradiť: značka</option>
       <option value="year">Zoradiť: rok výroby</option>
       <option value="odometer">Zoradiť: najazdené km</option>
+    </select>
+    <select v-model="fuelFilter" aria-label="Filter podľa paliva">
+      <option v-for="f in fuels" :key="f" :value="f">Palivo: {{ f }}</option>
     </select>
   </div>
 
